@@ -1,13 +1,14 @@
 /**
  * Email module for Outlook MCP server
+ * READ-ONLY VERSION - send and mark-as-read removed for security
  */
 const handleListEmails = require('./list');
 const handleSearchEmails = require('./search');
 const handleReadEmail = require('./read');
-const handleSendEmail = require('./send');
-const handleMarkAsRead = require('./mark-as-read');
+// REMOVED: const handleSendEmail = require('./send');
+// REMOVED: const handleMarkAsRead = require('./mark-as-read');
 
-// Email tool definitions
+// Email tool definitions - READ-ONLY
 const emailTools = [
   {
     name: "list-emails",
@@ -85,73 +86,16 @@ const emailTools = [
       required: ["id"]
     },
     handler: handleReadEmail
-  },
-  {
-    name: "send-email",
-    description: "Composes and sends a new email",
-    inputSchema: {
-      type: "object",
-      properties: {
-        to: {
-          type: "string",
-          description: "Comma-separated list of recipient email addresses"
-        },
-        cc: {
-          type: "string",
-          description: "Comma-separated list of CC recipient email addresses"
-        },
-        bcc: {
-          type: "string",
-          description: "Comma-separated list of BCC recipient email addresses"
-        },
-        subject: {
-          type: "string",
-          description: "Email subject"
-        },
-        body: {
-          type: "string",
-          description: "Email body content (can be plain text or HTML)"
-        },
-        importance: {
-          type: "string",
-          description: "Email importance (normal, high, low)",
-          enum: ["normal", "high", "low"]
-        },
-        saveToSentItems: {
-          type: "boolean",
-          description: "Whether to save the email to sent items"
-        }
-      },
-      required: ["to", "subject", "body"]
-    },
-    handler: handleSendEmail
-  },
-  {
-    name: "mark-as-read",
-    description: "Marks an email as read or unread",
-    inputSchema: {
-      type: "object",
-      properties: {
-        id: {
-          type: "string",
-          description: "ID of the email to mark as read/unread"
-        },
-        isRead: {
-          type: "boolean",
-          description: "Whether to mark as read (true) or unread (false). Default: true"
-        }
-      },
-      required: ["id"]
-    },
-    handler: handleMarkAsRead
   }
+  // REMOVED: send-email tool
+  // REMOVED: mark-as-read tool
 ];
 
 module.exports = {
   emailTools,
   handleListEmails,
   handleSearchEmails,
-  handleReadEmail,
-  handleSendEmail,
-  handleMarkAsRead
+  handleReadEmail
+  // REMOVED: handleSendEmail
+  // REMOVED: handleMarkAsRead
 };

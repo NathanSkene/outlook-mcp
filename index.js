@@ -1,10 +1,15 @@
 #!/usr/bin/env node
 /**
  * Outlook MCP Server - Main entry point
- * 
+ * READ-ONLY VERSION - all write operations removed for security
+ *
  * A Model Context Protocol server that provides access to
  * Microsoft Outlook through the Microsoft Graph API.
  */
+
+// Load environment variables from .env file
+require('dotenv').config({ path: require('path').join(__dirname, '.env') });
+
 const { Server } = require("@modelcontextprotocol/sdk/server/index.js");
 const { StdioServerTransport } = require("@modelcontextprotocol/sdk/server/stdio.js");
 const config = require('./config');
